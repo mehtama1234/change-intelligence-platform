@@ -2655,6 +2655,28 @@ const server = createServer(async (request, response) => {
       await appendAudit({ requestId, action: "read_partner_pipeline", targetId: "partner-pipeline", workspaceId: null, actorId: operator.actorId, actorRole: "operator", result: "read", occurredAt: new Date().toISOString() });
       return json(response, 200, { schemaVersion: "partner-pipeline-read-model-v1", statuses, counts, leads, limitation: "This pipeline is operator-only. It records commercial follow-up and does not send messages or make an automated qualification decision." });
     }
+    if (request.method === "GET" && url.pathname.startsWith("/api/operator/partner-pipeline/") && url.pathname.endsWith("/launch")) {
+      const operator = operatorAccess(request);
+      if (operator.error) return json(response, operator.error.status, operator.error.body);
+      const leadId = decodeURIComponent(url.pathname.slice("/api/operator/partner-pipeline/".length, -"/launch".length));
+      const lead = store.findRecord("partner_lead", leadId);
+      if (!lead) return json(response, 404, { error: "Partner lead not found." });
+      if (!lead.workspaceId) return json(response, 409, { error: "Link a workspace before preparing a pilot launch packet." });
+      const workspace = await workspaceConfig(lead.workspaceId);
+      if (!workspace) return json(response, 404, { error: "The partner workspace linked to this lead was not found." });
+      const questionsLedger = await readJson(questionsPath, { questions: [] });
+      const watchlistsLedger = await readJson(watchlistsPath, { watchlists: [] });
+      const pilotProfilesLedger = await readJson(pilotProfilesPath, { profiles: [] });
+      const deliveries = store.recordsLedger("pilot_delivery", "workspace-pilot-delivery-ledger-v1", "deliveries").deliveries;
+      const privateSources = store.recordsLedger("workspace_source", "workspace-source-ledger-v1", "sources").sources;
+      const packet = buildPilotKickoff({ workspace, profile: workspaceRecords(pilotProfilesLedger.profiles, workspace.id)[0] ?? null, questions: workspaceRecords(questionsLedger.questions, workspace.id), watchlists: workspaceRecords(watchlistsLedger.watchlists, workspace.id), deliveries: workspaceRecords(deliveries, workspace.id), sourceCount: workspaceRecords(privateSources, workspace.id).filter((source) => source.reviewState === "accepted").length });
+      const missingSetup = ["decision", "scope", "cadence"].filter((section) => section === "decision" ? packet.decision.status !== "configured" : section === "scope" ? packet.scope.watchlists.length === 0 && packet.scope.acceptedPrivateSources === 0 : !packet.cadence.delivery || !packet.cadence.nextReviewAt || !packet.cadence.successMeasures.length);
+      if (missingSetup.length || !packet.scope.savedQuestions) return json(response, 409, { error: "Complete partner onboarding before preparing the launch packet.", missingSetup: [...missingSetup, ...(!packet.scope.savedQuestions ? ["saved_question"] : [])] });
+      const launchPacket = { schemaVersion: "partner-pilot-launch-packet-v1", generatedAt: new Date().toISOString(), partner: { id: lead.id, organizationName: lead.organizationName, domain: lead.domain, contactIdentity: lead.contactIdentity, decisionQuestion: lead.decisionQuestion, status: lead.status, workspaceId: workspace.id }, pilot: packet, limitation: "This packet is a human working agreement. It does not send outreach, guarantee evidence quality, or make a commercial decision." };
+      await appendAudit({ requestId, action: "operator_export_partner_launch_packet", targetId: lead.id, workspaceId: workspace.id, actorId: operator.actorId, actorRole: "operator", result: "exported", occurredAt: new Date().toISOString() });
+      response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": `attachment; filename="${workspace.id}-partner-launch.json"`, "Cache-Control": "no-store" });
+      return response.end(JSON.stringify(launchPacket));
+    }
     if (url.pathname === "/api/watchlists") {
       const access = await workspaceAccess(request, url.searchParams.get("workspace"));
       if (denyWorkspaceRead(response, access)) return;
