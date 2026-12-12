@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a question</title>
+<meta name="description" content="Save a question to the workspace and see whether it has been matched against the evidence.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="s2s.css">
+<script src="kit/s2s-kit.js" defer></script>
+<script src="s2s.js" defer></script>
+</head>
+<body data-page="ask">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+<div class="wrap">
+<a class="brand" href="/s2s/">CIP · SENSE TO SILICON</a>
+<nav aria-label="Primary"><ul class="nav"><li><a href="/s2s/">Model</a></li><li><a href="/s2s/ask.html" aria-current="page">Ask a question</a></li><li><a href="/s2s/watchlist.html">Watchlists</a></li><li><a href="/s2s/pilot.html">Pilot report</a></li><li><a href="/s2s/evidence.html">Evidence</a></li><li><a href="/web/index.html">Workbench</a></li><li><a href="/web/operator.html">Operator</a></li></ul></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="dk top">
+<div class="wrap">
+<p class="eyebrow">Task 01 · ask a question</p>
+<h1>A saved question waits for the next evaluation. <em>Nothing here writes an answer.</em></h1>
+<p class="lead">The read model stores the question; the question evaluator matches it against the evidence packet on its next run.</p>
+</div>
+</section>
+<section class="sec">
+<div class="wrap grid g2">
+<div>
+<h2>Questions in this workspace, <em>matched or waiting.</em></h2>
+<div id="questions" class="panel" data-state="loading"><div class="state loading" role="status"><span class="ghostnote">Loading from the read model…</span></div><div class="state error" role="alert" hidden><p class="msg">Could not load.</p><button class="cta ghost" type="button">Retry</button></div><div class="state empty" hidden><p>No question is saved in this workspace yet. Ask the first one.</p></div><div class="body" hidden></div></div>
+</div>
+<form id="ask-form" class="card" novalidate>
+<h3>Ask a question</h3>
+<label for="q" class="eyebrow">Question · 8 to 500 characters</label>
+<textarea id="q" name="question" rows="5" minlength="8" maxlength="500" required></textarea>
+<p>Sends POST /api/questions to this server as the demo researcher. Under token sign-in the server refuses it and nothing is stored.</p>
+<button class="cta" type="submit">Save question</button>
+<p class="formstatus" role="status" aria-live="polite">Nothing sent yet.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="ft dk">
+<div class="wrap">
+<p class="mono">Generated from change-intelligence-platform at commit f4aeba2 (branch base of s2s-ux) on 2026-12-12. Numbers are read live from this server when the page loads.</p>
+<p>This page sends one request type: POST /api/questions, only when you press Save question.</p>
+</div>
+</footer>
+</body>
+</html>
