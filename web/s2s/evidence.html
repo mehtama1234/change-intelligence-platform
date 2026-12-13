@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>README against code</title>
-<meta name="description" content="Honesty catches: what the README says against what the code and this server show.">
+<meta name="description" content="Honesty catches: the mismatches between README, package.json and the workflow that still exist, and the ones corrected.">
 <meta name="theme-color" content="#3a2e26">
 <link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/s2s-tokens.css">
@@ -24,26 +24,25 @@
 <section class="dk top">
 <div class="wrap">
 <p class="eyebrow">Sheet 04 · README against code</p>
-<h1>The README says every push is tested; the workflow tests pushes to main. <em>We show both, and change neither.</em></h1>
-<p class="lead">These are honesty catches. The README is left as it is; package.json, the workflow file and the live server are the reference.</p>
+<h1>Five of 38 test scripts run in no CI step. <em>The README never says they do.</em></h1>
+<p class="lead">One gap is still open; one README sentence has been corrected to match the workflow. package.json, the workflow file and the live server are the reference.</p>
 </div>
 </section>
 <section class="sec">
 <div class="wrap grid">
 <article class="catch">
-<p class="eyebrow">Catch 1 · which pushes run CI</p>
-<h2>README:35 says every push runs the release gate.</h2>
-<div class="vs"><div><span class="eyebrow">README.md:35 says</span><span class="n">every push</span>runs the core release gate and a container smoke test</div>
-<div><span class="eyebrow">.github/workflows/ci.yml:4-5</span><span class="n">main only</span>push trigger lists <span class="mono">branches: [main]</span>; other branches run only through a pull request</div></div>
-<p class="limits">What this does not establish: that any branch went untested. Pull requests still trigger the workflow (ci.yml:6). Read from source, not from the live server.</p>
-</article>
-<article class="catch">
-<p class="eyebrow">Catch 2 · what the release gate leaves out</p>
-<h2>README:35 names a core release gate. Five test scripts sit outside it.</h2>
+<p class="eyebrow">Open · what the release gate leaves out</p>
+<h2>The core release gate leaves out five test scripts.</h2>
 <div class="vs"><div><span class="eyebrow">package.json test:* scripts</span><span class="n">38</span>scripts named <span class="mono">test:…</span></div>
 <div><span class="eyebrow">package.json:80 ci:core + ci.yml:62</span><span class="n">33</span>run in the CI workflow (32 in ci:core, plus test:frontend-browser)</div>
 <div><span class="eyebrow">Run by neither</span><span class="n">5</span><span class="mono">test:mutations, test:backup, test:readiness, test:operator-escalation, test:operator-delivery</span></div></div>
 <p class="limits">What this does not establish: that those five fail, or that the README promised every test. It says “core”; this shows what core leaves out. Read from source, not from the live server.</p>
+</article>
+<article class="fixed">
+<p class="eyebrow">Corrected · no longer a mismatch</p>
+<ul class="plain corrected">
+<li><span class="mono">README.md:35</span> was “Every push also runs the core release gate”; now “Every push to <span class="mono">main</span> and every pull request”. Matches <span class="mono">.github/workflows/ci.yml:4-6</span>.</li>
+</ul>
 </article>
 </div>
 </section>

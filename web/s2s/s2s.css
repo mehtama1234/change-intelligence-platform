@@ -123,3 +123,5 @@ textarea{resize:vertical}
 .chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#211a16}
 .chk .mono{font-size:13px;display:block;color:#54493f;overflow-wrap:anywhere}
 .panel .body>.lead{margin-bottom:16px}
+.fixed{border-left:3px solid #dccfba;padding-left:16px}
+.corrected li{margin:8px 0;max-width:72ch;overflow-wrap:anywhere}
