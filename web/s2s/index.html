@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change intelligence scale model</title>
+<meta name="description" content="A scale model of the change-intelligence platform, wired to its own read model.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="s2s.css">
+<script src="kit/s2s-kit.js" defer></script>
+<script src="s2s.js" defer></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+<div class="wrap">
+<a class="brand" href="/s2s/">CIP · SENSE TO SILICON</a>
+<nav aria-label="Primary"><ul class="nav"><li><a href="/s2s/" aria-current="page">Model</a></li><li><a href="/s2s/ask.html">Ask a question</a></li><li><a href="/s2s/watchlist.html">Watchlists</a></li><li><a href="/s2s/pilot.html">Pilot report</a></li><li><a href="/s2s/evidence.html">Evidence</a></li><li><a href="/web/index.html">Workbench</a></li><li><a href="/web/operator.html">Operator</a></li></ul></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="dk top">
+<div class="wrap">
+<p class="eyebrow">Sheet 01 · the system as this server runs it</p>
+<h1>Every answer comes from one evidence snapshot. <em>The refresh cycle decides how old it is.</em></h1>
+<p class="lead" id="hero-lead">Research repositories feed one evidence packet; one read model serves the three tasks and the operator desk.</p>
+<div class="sheet">
+<div id="hero" class="hero-fig" data-state="loading"><div class="state loading" role="status"><span class="ghostnote">Loading from the read model…</span></div></div>
+<ul class="legend" id="legend"></ul>
+<div class="figfoot">
+<p class="cap">FIG. 1 — Change-intelligence platform, as served by server.mjs. Generic; not to scale. Rust: refresh cycle.</p>
+<div class="tb" id="tb"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<p class="eyebrow">Sheet 02 · where the evidence comes from</p>
+<h2>The repositories do not carry equal weight. <em>Count the squares.</em></h2>
+<div id="coverage" class="panel" data-state="loading"><div class="state loading" role="status"><span class="ghostnote">Loading from the read model…</span></div><div class="state error" role="alert" hidden><p class="msg">Could not load.</p><button class="cta ghost" type="button">Retry</button></div><div class="state empty" hidden><p>GET /api/coverage answered with no repository. Nothing has been ingested.</p></div><div class="body" hidden></div></div>
+<p class="limits">What this does not establish: a repository with more records is not more reliable. The count says how much was ingested, not how good it is.</p>
+</div>
+</section>
+</main>
+<footer class="ft dk">
+<div class="wrap">
+<p class="mono">Generated from change-intelligence-platform at commit f4aeba2 (branch base of s2s-ux) on 2026-12-12. Numbers are read live from this server when the page loads.</p>
+<p>Read-only page: it sends nothing. Every request is a GET to this server.</p>
+</div>
+</footer>
+</body>
+</html>
