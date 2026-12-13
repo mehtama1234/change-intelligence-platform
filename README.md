@@ -32,7 +32,7 @@ evidence proves, and what remains open.
 9. [Operations runbook](OPERATIONS-RUNBOOK.md)
 10. [Design-partner pilot kit](DESIGN-PARTNER-PILOT-KIT.md)
 
-Every push also runs the core release gate and a Linux container smoke test in
+Every push to `main` and every pull request also runs the core release gate and a Linux container smoke test in
 GitHub Actions. The container job validates Compose interpolation, builds the
 production image, starts the API, checks its health state, and removes its
 temporary volumes.
