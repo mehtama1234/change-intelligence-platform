@@ -1,9 +1,9 @@
-/* Sense-to-Silicon pages for the change-intelligence read model (server.mjs).
+/* drawing-set pages for the change-intelligence read model (server.mjs).
    Every number is fetched from a live endpoint of this server; nothing is typed in.
    Unknowns are drawn as hatched ghosts and labelled "— · not wired". */
 (function () {
   'use strict';
-  var S = window.S2S, T = S.T;
+  var S = window.Guide, T = S.T;
   var MONO = "'JetBrains Mono', ui-monospace, monospace", SANS = "'Inter Tight', system-ui, sans-serif";
   var GHOST = '— · not wired';
   /* The demo actor the existing workbench uses in AUTH_MODE=demo (web/app.js:2). */
@@ -75,7 +75,7 @@
     var html = '';
     groups.forEach(function (g) {
       var sq = ''; for (var i = 0; i < g.n; i++) sq += unit(g.kind);
-      html += '<p class="eyebrow">' + esc(g.label) + ' · <span class="s2s-num">' + g.n + '</span></p>' +
+      html += '<p class="eyebrow">' + esc(g.label) + ' · <span class="guide-num">' + g.n + '</span></p>' +
         '<div class="units" role="img" aria-label="' + esc(g.label + ': ' + g.n) + '">' + (g.n ? sq : '<span class="ghostnote">none</span>') + '</div>';
     });
     return html;
@@ -139,14 +139,14 @@
     st.forEach(function (s, i) {
       var t = tops[i], col = s.focus ? T.rust : T.ink, mut = s.focus ? T.rust : T.muted, x = f1(t[0]);
       var d = new S.Ctx();
-      d.tx(x, tagY, s.n, { anchor: 'middle', fs: 13, fw: 500, fill: mut, cls: 's2s-lbl' });
-      d.tx(x, tagY + 19, s.name, { anchor: 'middle', fs: 14, fw: 600, ff: SANS, fill: col, cls: 's2s-lbl' });
-      d.tx(x, tagY + 37, s.val, { anchor: 'middle', fs: 13, ff: MONO, fill: mut, cls: 's2s-lbl' });
+      d.tx(x, tagY, s.n, { anchor: 'middle', fs: 13, fw: 500, fill: mut, cls: 'guide-lbl' });
+      d.tx(x, tagY + 19, s.name, { anchor: 'middle', fs: 14, fw: 600, ff: SANS, fill: col, cls: 'guide-lbl' });
+      d.tx(x, tagY + 37, s.val, { anchor: 'middle', fs: 13, ff: MONO, fill: mut, cls: 'guide-lbl' });
       d.sh('M' + x + ' ' + (tagY + 48) + 'V' + f1(t[1] - 3), { stroke: s.focus ? T.rust : T.muted, sw: s.focus ? 1.5 : 1, dash: s.ghost ? '3 3' : null });
       d.sh(S.ell(t[0], t[1], 2.5, 2.5), { fill: s.focus ? T.rust : T.muted });
       lg += d.out.join('');
     });
-    c.raw('<g class="s2s-leaders">' + lg + '</g>');
+    c.raw('<g class="guide-leaders">' + lg + '</g>');
     return c.svg(1200, 320, 'Scale model of the change-intelligence platform: research repositories, evidence packet, read model, refresh cycle (focus), questions, watchlists, pilot report, operator desk, hosted service not wired');
   }
 
@@ -172,7 +172,7 @@
         pilot: pr ? pr.observation.reviewedDeliveries + ' of ' + pr.checkpoint.reviewedDeliveriesRequired + ' reviewed' : UN,
         operator: op ? 'page answers' : 'no answer'
       };
-      fig.innerHTML = '<div class="s2s-drop">' + hero(v) + '</div>';
+      fig.innerHTML = '<div class="guide-drop">' + hero(v) + '</div>';
       document.getElementById('legend').innerHTML =
         legendItem('01', 'Research repositories', cov ? plural(cov.repositories.length, 'repository') + ' listed by GET /api/coverage' : UN) +
         legendItem('02', 'Evidence packet', cat ? cat.recordCount + ' records, snapshot ' + cat.sourceSnapshotDate + ' (GET /api/catalog)' : UN) +
@@ -186,7 +186,7 @@
       var live = [cov, cat, hl, rf, qs, wl, pr].filter(Boolean).length;
       var tb = document.getElementById('tb');
       /* drawn at its rendered width so its 13px labels stay 13px on a phone */
-      tb.innerHTML = S.svg('titleblock', { dwg: 'CIP-S2S-01', rev: 'A', scale: 'NTS', status: live === 7 ? 'LIVE' : 'PARTIAL', w: Math.max(300, Math.min(440, Math.floor(tb.clientWidth || 440))) });
+      tb.innerHTML = S.svg('titleblock', { dwg: 'CIP-Guide-01', rev: 'A', scale: 'NTS', status: live === 7 ? 'LIVE' : 'PARTIAL', w: Math.max(300, Math.min(440, Math.floor(tb.clientWidth || 440))) });
       var lead = document.getElementById('hero-lead');
       if (lead && cat && rf) lead.textContent = 'Every answer below is read from one evidence packet, snapshot ' + cat.sourceSnapshotDate + '. The refresh that would renew it reports “' + rf.status + '” on this server.';
       fig.setAttribute('data-state', 'populated');
@@ -197,7 +197,7 @@
       if (!repos.length) return false;
       var total = repos.reduce(function (s, r) { return s + r.recordCount; }, 0);
       var two = repos.length > 1 ? repos[0].recordCount + repos[1].recordCount : repos[0].recordCount;
-      B.innerHTML = '<p class="lead">The two largest repositories hold <span class="s2s-num">' + two + '</span> of <span class="s2s-num">' + total + '</span> records; the smallest holds <span class="s2s-num">' + repos[repos.length - 1].recordCount + '</span>.</p>' +
+      B.innerHTML = '<p class="lead">The two largest repositories hold <span class="guide-num">' + two + '</span> of <span class="guide-num">' + total + '</span> records; the smallest holds <span class="guide-num">' + repos[repos.length - 1].recordCount + '</span>.</p>' +
         units(repos.map(function (r, i) { return { label: r.id + ' · refresh ' + r.refresh + ' · latest ' + r.latestAsOf, n: r.recordCount, kind: i === 0 ? 'focus' : 'filled' }; })) +
         '<p class="cap">FIG. 2 — One square per evidence record from GET /api/coverage. Rust: the largest repository.</p>';
     });
@@ -212,7 +212,7 @@
       if (!qs.length) return false;
       var byQ = {}; ev.forEach(function (e) { byQ[e.questionId] = (byQ[e.questionId] || 0) + 1; });
       var evaluated = qs.filter(function (q) { return q.lastEvaluatedAt; }).length;
-      B.innerHTML = '<p class="lead"><span class="s2s-num">' + evaluated + '</span> of <span class="s2s-num">' + qs.length + '</span> saved questions have been matched against the evidence.</p>' +
+      B.innerHTML = '<p class="lead"><span class="guide-num">' + evaluated + '</span> of <span class="guide-num">' + qs.length + '</span> saved questions have been matched against the evidence.</p>' +
         units([{ label: 'Matched', n: evaluated, kind: 'focus' }, { label: 'Waiting for the next evaluation', n: qs.length - evaluated, kind: 'open' }]) +
         '<div class="tbl-wrap"><table><caption class="cap">Questions as GET /api/questions returns them</caption><thead><tr><th scope="col">Question</th><th scope="col">State</th><th scope="col">Evaluations</th><th scope="col">Saved</th></tr></thead><tbody>' +
         qs.map(function (q) { return '<tr><td>' + esc(q.question) + '</td><td class="mono">' + esc(q.state) + '</td><td class="mono">' + (byQ[q.id] || 0) + '</td><td class="mono">' + esc(String(q.createdAt).slice(0, 10)) + '</td></tr>'; }).join('') +
@@ -231,7 +231,7 @@
       var wl = r[0], known = {};
       r[1].records.forEach(function (x) { known[x.id] = true; });
       if (!wl.length) return false;
-      B.innerHTML = '<p class="lead"><span class="s2s-num">' + wl.length + '</span>' + (wl.length === 1 ? ' watchlist follows' : ' watchlists follow') + ' sources in the packet; a square is hatched when its source is no longer in the packet.</p>' +
+      B.innerHTML = '<p class="lead"><span class="guide-num">' + wl.length + '</span>' + (wl.length === 1 ? ' watchlist follows' : ' watchlists follow') + ' sources in the packet; a square is hatched when its source is no longer in the packet.</p>' +
         wl.map(function (w) {
           var inP = w.sourceIds.filter(function (id) { return known[id]; }).length;
           return '<h3 class="wl">' + esc(w.name) + '</h3>' + units([{ label: 'Sources in the packet', n: inP, kind: 'filled' }, { label: 'Sources missing from the packet', n: w.sourceIds.length - inP, kind: 'hatched' }]) +
@@ -265,7 +265,7 @@
       btn.disabled = true; out.textContent = 'Sending…';
       workspace().then(function (w) {
         var body = Object.assign({ workspaceId: w.id, actorId: DEMO_ACTOR }, req.body);
-        return fetch(req.path, { method: 'POST', cache: 'no-store', headers: { 'content-type': 'application/json', 'x-workspace-actor': DEMO_ACTOR, 'Idempotency-Key': 's2s-' + Date.now() + '-' + Math.random().toString(36).slice(2) }, body: JSON.stringify(body) });
+        return fetch(req.path, { method: 'POST', cache: 'no-store', headers: { 'content-type': 'application/json', 'x-workspace-actor': DEMO_ACTOR, 'Idempotency-Key': 'guide-' + Date.now() + '-' + Math.random().toString(36).slice(2) }, body: JSON.stringify(body) });
       }).then(function (r) {
         return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }, function () { return { ok: r.ok, status: r.status, j: {} }; });
       }).then(function (x) {

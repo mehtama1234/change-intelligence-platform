@@ -79,8 +79,8 @@ const operatorRemediationSlaMs = Number(process.env.OPERATOR_REMEDIATION_SLA_MS 
 const supportSlaMs = { urgent: Number(process.env.SUPPORT_URGENT_SLA_MS ?? 4 * 60 * 60 * 1000), normal: Number(process.env.SUPPORT_NORMAL_SLA_MS ?? 24 * 60 * 60 * 1000), low: Number(process.env.SUPPORT_LOW_SLA_MS ?? 3 * 24 * 60 * 60 * 1000) };
 const defaultNotificationPreferences = { comparisonAlerts: true, sourceAlerts: true, deliveryUpdates: true };
 const contentTypes = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
-const s2sContentTypes = { ...contentTypes, ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
-const s2sContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const guideContentTypes = { ...contentTypes, ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+const guideContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 await mkdir(runtimeDir, { recursive: true });
 const store = createRuntimeStore(runtimeDir);
 await importRuntimeLedgers(store, {
@@ -2776,15 +2776,15 @@ const server = createServer(async (request, response) => {
       const entries = store.auditLedger().entries;
       return json(response, 200, access.workspaceIds ? entries.filter((entry) => access.workspaceIds.includes(entry.workspaceId)) : entries);
     }
-    if (url.pathname === "/s2s") {
-      response.writeHead(301, { Location: "/s2s/" });
+    if (url.pathname === "/guide") {
+      response.writeHead(301, { Location: "/guide/" });
       return response.end();
     }
-    if (url.pathname.startsWith("/s2s/")) {
-      const relative = normalize(url.pathname === "/s2s/" ? "index.html" : url.pathname.slice("/s2s/".length));
+    if (url.pathname.startsWith("/guide/")) {
+      const relative = normalize(url.pathname === "/guide/" ? "index.html" : url.pathname.slice("/guide/".length));
       if (relative.includes("..") || relative.startsWith("/")) return json(response, 400, { error: "Invalid path." });
-      const body = await readFile(resolve(root, "web/s2s", relative));
-      response.writeHead(200, { "Content-Type": s2sContentTypes[relative.slice(relative.lastIndexOf("."))] ?? "application/octet-stream", "Content-Security-Policy": s2sContentSecurityPolicy, "X-Content-Type-Options": "nosniff" });
+      const body = await readFile(resolve(root, "web/guide", relative));
+      response.writeHead(200, { "Content-Type": guideContentTypes[relative.slice(relative.lastIndexOf("."))] ?? "application/octet-stream", "Content-Security-Policy": guideContentSecurityPolicy, "X-Content-Type-Options": "nosniff" });
       return response.end(body);
     }
     if (url.pathname === "/") {
