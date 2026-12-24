@@ -1,7 +1,7 @@
-// Playwright smoke test for the /s2s/ pages served by server.mjs.
+// Playwright smoke test for the /guide/ pages served by server.mjs.
 // Run: PORT=8780 node server.mjs, then
-//   S2S_BASE=http://127.0.0.1:8780 node tests/s2s/s2s_smoke.mjs
-// (add S2S_CHROMIUM=/path/to/chromium to use a preinstalled browser)
+//   GUIDE_BASE=http://127.0.0.1:8780 node tests/guide/guide_smoke.mjs
+// (add GUIDE_CHROMIUM=/path/to/chromium to use a preinstalled browser)
 // Checks each page at 1440 and 390 under the CSP header server.mjs sends:
 // 0 console errors, no sideways scroll, no HTML text under 13px, and the four
 // panel states (loading, error + retry, empty, populated) on GET /api/coverage.
@@ -10,15 +10,15 @@ import { mkdirSync } from 'node:fs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const BASE = process.env.S2S_BASE || 'http://127.0.0.1:8780';
-const SHOTS = process.env.S2S_SHOTS || '';
-const PAGES = ['/s2s/', '/s2s/ask.html', '/s2s/watchlist.html', '/s2s/pilot.html', '/s2s/evidence.html'];
+const BASE = process.env.GUIDE_BASE || 'http://127.0.0.1:8780';
+const SHOTS = process.env.GUIDE_SHOTS || '';
+const PAGES = ['/guide/', '/guide/ask.html', '/guide/watchlist.html', '/guide/pilot.html', '/guide/evidence.html'];
 const WIDTHS = [1440, 390];
 let failures = 0;
 const fail = (m) => { failures++; console.error('FAIL ' + m); };
 
-// S2S_CHROMIUM points at a preinstalled browser when the repo's Playwright build has none.
-const browser = await chromium.launch(process.env.S2S_CHROMIUM ? { executablePath: process.env.S2S_CHROMIUM } : {});
+// GUIDE_CHROMIUM points at a preinstalled browser when the repo's Playwright build has none.
+const browser = await chromium.launch(process.env.GUIDE_CHROMIUM ? { executablePath: process.env.GUIDE_CHROMIUM } : {});
 try {
   for (const w of WIDTHS) {
     for (const path of PAGES) {
@@ -54,7 +54,7 @@ try {
   let release;
   const gate = new Promise((r) => { release = r; });
   await page.route(Q, async (route) => { await gate; await route.fulfill({ status: 500, body: 'down' }); });
-  await page.goto(BASE + '/s2s/');
+  await page.goto(BASE + '/guide/');
   await page.locator('#coverage .state.loading').waitFor({ state: 'visible' });
   console.log('ok state loading');
   release();
@@ -74,4 +74,4 @@ try {
   await browser.close();
 }
 if (failures) { console.error(failures + ' failure(s)'); process.exit(1); }
-console.log('s2s smoke: all checks passed');
+console.log('guide smoke: all checks passed');

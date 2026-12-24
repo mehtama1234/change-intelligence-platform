@@ -1,4 +1,4 @@
-/* Sense-to-Silicon pages for the change-intelligence read model. CSP-safe: no inline styles anywhere. */
+/* drawing-set pages for the change-intelligence read model. CSP-safe: no inline styles anywhere. */
 @font-face{font-family:'Fraunces';src:url(fonts/fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Fraunces';src:url(fonts/fraunces-italic-var.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:'Inter Tight';src:url(fonts/inter-tight-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -8,8 +8,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#f4ede1;color:#211a16;font:400 16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:hidden}
 svg{max-width:100%}
-.s2s-svg{overflow:visible;max-width:100%;height:auto}
-.s2s-num{font-variant-numeric:tabular-nums lining-nums}
+.guide-svg{overflow:visible;max-width:100%;height:auto}
+.guide-num{font-variant-numeric:tabular-nums lining-nums}
 a{color:#211a16;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:#54493f}
 :focus-visible{outline:2px solid #211a16;outline-offset:2px}
@@ -46,7 +46,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:#9b4019}
 .dk .sheet :focus-visible{outline-color:#211a16}
 .hero-fig{width:100%;min-height:200px}
 .hero-fig svg{width:100%;height:auto;display:block}
-@media (max-width:1311px){.hero-fig .s2s-lbl,.hero-fig .s2s-tagbox,.hero-fig .s2s-leaders{display:none}}
+@media (max-width:1311px){.hero-fig .guide-lbl,.hero-fig .guide-tagbox,.hero-fig .guide-leaders{display:none}}
 .figfoot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-top:1px solid #dccfba;padding-top:16px;margin-top:16px}
 .cap{font:400 13px/1.5 'JetBrains Mono',monospace;color:#54493f;max-width:80ch;margin:0}
 .dk .cap{color:#ece4d5}
@@ -96,8 +96,8 @@ td.mono{font-size:14px}
 .ft{padding:32px 0 48px;font-size:14px}
 .ft p{margin:4px 0;color:#ece4d5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.s2s-drop{animation:s2s-drop 600ms cubic-bezier(.2,.7,.2,1) both}
-@keyframes s2s-drop{from{opacity:.12;transform:translateY(-24px)}to{opacity:1;transform:none}}
+.guide-drop{animation:guide-drop 600ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes guide-drop{from{opacity:.12;transform:translateY(-24px)}to{opacity:1;transform:none}}
 .limits .mono,.lead .mono{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 .units+.eyebrow{margin-top:16px}
